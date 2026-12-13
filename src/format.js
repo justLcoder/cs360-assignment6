@@ -1,12 +1,12 @@
-export function hoursSince(createdAt, nowText) {
-  const then = new Date(createdAt);
-  const now = new Date(nowText);
+import { elapsedHoursBetween } from "./date.js";
 
-  if (Number.isNaN(then.getTime()) || Number.isNaN(now.getTime())) {
+export function hoursSince(createdAt, nowText) {
+  const elapsed = elapsedHoursBetween(createdAt, nowText);
+  if (Number.isNaN(elapsed)) {
     return Number.NaN;
   }
 
-  return Math.max(0, Math.floor((now.getTime() - then.getTime()) / 3600000));
+  return Math.max(0, Math.floor(elapsed));
 }
 
 export function formatAge(hours) {
