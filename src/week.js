@@ -1,4 +1,5 @@
 import { elapsedHoursBetween } from "./date.js";
+import { OVERDUE_THRESHOLD_HOURS } from "./policy.js";
 
 export function isOverdueFor(createdAt, nowText, status) {
   if (status === "done") {
@@ -10,5 +11,5 @@ export function isOverdueFor(createdAt, nowText, status) {
     return false;
   }
 
-  return elapsed >= 24;
+  return elapsed >= OVERDUE_THRESHOLD_HOURS;
 }
